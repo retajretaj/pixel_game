@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://c3wl2sx2xveym"]
+
+[ext_resource type="Texture2D" uid="uid://874vj35mx4s3" path="res://assests/Screenshot__481_-removebg-preview.png" id="1_mh8yi"]
+
+[sub_resource type="GDScript" id="GDScript_f2lmh"]
+script/source = "extends Area2D
+
+@onready var game_manager: Node = %GameManager
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name == \"CharacterBody2D\":
+		queue_free()
+		game_manager.add_point()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dnqm"]
+atlas = ExtResource("1_mh8yi")
+region = Rect2(0, 0, 261, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egunh"]
+atlas = ExtResource("1_mh8yi")
+region = Rect2(261, 0, 261, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14pfc"]
+atlas = ExtResource("1_mh8yi")
+region = Rect2(522, 0, 261, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3nkb"]
+atlas = ExtResource("1_mh8yi")
+region = Rect2(783, 0, 261, 238)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k7hsk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dnqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egunh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14pfc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3nkb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_47gxb"]
+size = Vector2(28, 23)
+
+[node name="collectableee" type="Area2D"]
+script = SubResource("GDScript_f2lmh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-24.9688, -28.875)
+scale = Vector2(0.214799, 0.227941)
+sprite_frames = SubResource("SpriteFrames_k7hsk")
+frame_progress = 0.738947
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-26, -27.5)
+shape = SubResource("RectangleShape2D_47gxb")

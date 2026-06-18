@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://bnlmcbgysxc04"]
+
+[ext_resource type="Script" uid="uid://db6bcx14jq8nd" path="res://scenes/game_objects/collectablee.gd" id="1_f7bvn"]
+[ext_resource type="Texture2D" uid="uid://874vj35mx4s3" path="res://assests/Screenshot__481_-removebg-preview.png" id="2_f7bvn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_877gv"]
+atlas = ExtResource("2_f7bvn")
+region = Rect2(522, 0, 261, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_weuqg"]
+atlas = ExtResource("2_f7bvn")
+region = Rect2(261, 0, 261, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ive6n"]
+atlas = ExtResource("2_f7bvn")
+region = Rect2(0, 0, 261, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bluqv"]
+atlas = ExtResource("2_f7bvn")
+region = Rect2(783, 0, 261, 238)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cjekr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_877gv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_weuqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ive6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bluqv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q1l1v"]
+radius = 18.2483
+
+[node name="collectable" type="Area2D"]
+script = ExtResource("1_f7bvn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(2, -2)
+scale = Vector2(0.214829, 0.218468)
+sprite_frames = SubResource("SpriteFrames_cjekr")
+autoplay = "default"
+frame_progress = 0.722641
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, -3)
+shape = SubResource("CircleShape2D_q1l1v")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

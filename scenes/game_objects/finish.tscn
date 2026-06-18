@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0y251hxo8h36"]
+
+[ext_resource type="Script" uid="uid://crfdu826vl85g" path="res://scenes/game_objects/finish.gd" id="1_2pftv"]
+[ext_resource type="Texture2D" uid="uid://dk2k5jar5bmdq" path="res://Sprites/Tiles/Default/flag_blue_b.png" id="1_5nbog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07gpw"]
+size = Vector2(64, 64)
+
+[node name="Finish" type="Area2D"]
+script = ExtResource("1_2pftv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_5nbog")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_07gpw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
